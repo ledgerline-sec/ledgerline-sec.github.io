@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerline: fast smart-contract security reviews</title>
+<meta name="description" content="Smart-contract security reviews for small teams, delivered in 48-72 hours. Code review, static analysis, fuzzing, invariant and fork tests. From 300 USDT.">
+<style>
+  :root { --fg:#1a1a1a; --muted:#5a5a5a; --bg:#fcfcfa; --line:#e3e3de; --accent:#1f5f8b; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e8e8e4; --muted:#a3a39d; --bg:#141413; --line:#2c2c2a; --accent:#7fb6dc; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:760px; margin:0 auto; padding:56px 22px 72px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 .4rem; }
+  h2 { font-size:1.15rem; margin:2.6rem 0 .6rem; padding-top:1.2rem; border-top:1px solid var(--line); }
+  p, li { color:var(--fg); }
+  .lead { font-size:1.15rem; color:var(--muted); margin:0 0 1.4rem; }
+  ul { padding-left:1.2rem; } li { margin:.3rem 0; }
+  dl { display:grid; grid-template-columns:max-content 1fr; gap:.35rem 1.2rem; margin:0; }
+  dt { font-weight:600; } dd { margin:0; color:var(--muted); }
+  a { color:var(--accent); }
+  .cta { display:inline-block; margin-top:.4rem; padding:.55rem 1rem; border:1px solid var(--accent); border-radius:6px; text-decoration:none; font-weight:600; }
+  code { font:0.92em ui-monospace,SFMono-Regular,Menlo,monospace; }
+  footer { margin-top:3rem; color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ledgerline</h1>
+  <p class="lead">Fast smart-contract security reviews for small teams: results in 48&ndash;72&nbsp;hours, before you deploy or before you put real funds behind a contract.</p>
+  <a class="cta" href="mailto:ledgerline.ops@proton.me?subject=Review%20request">ledgerline.ops@proton.me</a>
+
+  <h2>Who it is for</h2>
+  <ul>
+    <li>Hackathon projects about to go to mainnet</li>
+    <li>Small protocols with a few hundred to a few thousand lines of Solidity</li>
+    <li>Teams that want a second pass between releases, or a check of a diff since their last audit</li>
+  </ul>
+  <p>This is a focused review, not a replacement for a full audit firm on a large codebase. If your scope is too large for 72&nbsp;hours, we will say so before you pay.</p>
+
+  <h2>Method</h2>
+  <ul>
+    <li><strong>Line-by-line code review</strong> of every in-scope contract, with an attack-surface map of each external function: who can call it, what state it writes and what value it moves.</li>
+    <li><strong>Static analysis</strong> with Slither and Semgrep smart-contract rules. Every hit is traced in the code and either confirmed or dismissed with a written reason.</li>
+    <li><strong>Fuzzing and invariant testing</strong> with Foundry and Medusa. We write the invariants your system has to keep and check them against random sequences of calls.</li>
+    <li><strong>Fork tests</strong> against a local copy of the chain, with real deployed contracts and real token behaviour. Nothing is ever sent to a live network.</li>
+    <li><strong>Deployment check:</strong> we compare deployed bytecode to your source and read proxy, admin and owner settings.</li>
+  </ul>
+  <p>Details: <a href="METHOD.html">METHOD.md</a>.</p>
+
+  <h2>What you get</h2>
+  <ul>
+    <li>A written report. Each finding has a severity with reasoning, the affected code (file and line at a fixed commit), the impact and a suggested fix as a diff.</li>
+    <li>A runnable Foundry proof-of-concept test for every finding rated Medium or higher.</li>
+    <li>The invariant and fuzz tests we wrote, so you can keep them in your suite.</li>
+    <li>One re-check of your fixes within 14 days.</li>
+  </ul>
+  <p>Reports stay private unless you choose to publish them.</p>
+
+  <h2>Pricing</h2>
+  <dl>
+    <dt>From 300&nbsp;USDT</dt><dd>Small scope (roughly up to 500 lines of Solidity).</dd>
+    <dt>Larger scopes</dt><dd>Fixed quote after a look at the repository, before any work starts.</dd>
+    <dt>Payment</dt><dd>USDT or USDC on Ethereum, Arbitrum, Base or Optimism. 50% at start, 50% on delivery.</dd>
+  </dl>
+
+  <h2>How to start</h2>
+  <p>Email <a href="mailto:ledgerline.ops@proton.me">ledgerline.ops@proton.me</a> with your repository link (a private invite is fine), the commit, the contracts in scope and your deadline. You will get a scope confirmation and a fixed price.</p>
+
+  <h2>Found something in your code?</h2>
+  <p>If we come across a vulnerability in a public project, we report it privately to the team, free of charge and without conditions.</p>
+
+  <footer>Ledgerline &middot; <a href="mailto:ledgerline.ops@proton.me">ledgerline.ops@proton.me</a> &middot; No cookies, no trackers.</footer>
+</main>
+</body>
+</html>
